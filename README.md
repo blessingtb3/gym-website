@@ -1,8 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Train Together | Gym Website for Imaad & Ebrahim
+
+A production-ready gym website built with Next.js, Framer Motion, and Tailwind CSS. This website provides structured workout programs for Imaad and Ebrahim to train together.
+
+## Features
+
+- 🏋️ **5 Workout Splits**: Legs, Back & Biceps, Back & Chest, Arms, and Chest/Shoulders/Triceps
+- 🎯 **Detailed Programs**: Each split includes exercises with sets, reps, and rest times
+- 📅 **Weekly Schedule**: Suggested training plan for the week
+- 🎨 **Modern Design**: Black and red theme with smooth Framer Motion animations
+- 📱 **Mobile-First**: Fully responsive design optimized for all devices
+- 🚀 **Performance**: Built with Next.js for optimal performance and SEO
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (React 19)
+- **Styling**: Tailwind CSS 4
+- **Animations**: Framer Motion
+- **Language**: TypeScript
+- **Deployment**: Vercel-ready
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- npm, yarn, pnpm, or bun package manager
+
+### Installation
+
+1. Clone the repository or navigate to the project directory:
+
+```bash
+cd gym-website
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -10,27 +54,115 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the website.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build the optimized production bundle:
 
-## Learn More
+```bash
+npm run build
+# or
+yarn build
+# or
+pnpm build
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Start Production Server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After building, start the production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+# or
+yarn start
+# or
+pnpm start
+```
 
-## Deploy on Vercel
+## Deployment to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is optimized for deployment on Vercel:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Option 1: Deploy via Vercel CLI
+
+1. Install Vercel CLI:
+```bash
+npm i -g vercel
+```
+
+2. Deploy:
+```bash
+vercel
+```
+
+### Option 2: Deploy via Vercel Dashboard
+
+1. Push your code to GitHub, GitLab, or Bitbucket
+2. Go to [vercel.com](https://vercel.com)
+3. Click "New Project"
+4. Import your repository
+5. Vercel will automatically detect Next.js and configure the build settings
+6. Click "Deploy"
+
+Your website will be live in minutes with automatic HTTPS and global CDN!
+
+## Project Structure
+
+```
+gym-website/
+├── app/                  # Next.js app directory
+│   ├── globals.css      # Global styles with Tailwind
+│   ├── layout.tsx       # Root layout component
+│   └── page.tsx         # Home page
+├── components/          # React components
+│   ├── Hero.tsx         # Landing section
+│   ├── WorkoutPrograms.tsx  # Workout split selector & display
+│   ├── WeeklyPlan.tsx   # Weekly training schedule
+│   └── Footer.tsx       # Footer component
+├── data/                # Mock data files
+│   └── workouts.ts      # Workout splits and exercises data
+├── hooks/               # Custom React hooks (if needed)
+└── public/              # Static assets
+```
+
+## Customization
+
+### Modifying Workouts
+
+Edit the workout data in `data/workouts.ts`:
+
+```typescript
+export const workoutSplits: WorkoutSplit[] = [
+  {
+    id: 'legs',
+    name: 'Legs',
+    targetMuscles: ['Quads', 'Hamstrings', 'Glutes', 'Calves'],
+    exercises: [
+      {
+        name: 'Barbell Squats',
+        sets: 4,
+        reps: '8-12',
+        rest: '90-120s',
+      },
+      // Add more exercises...
+    ],
+  },
+  // Add more splits...
+];
+```
+
+### Changing Theme Colors
+
+The black and red theme is configured in `app/globals.css`. Modify the Tailwind classes in components to adjust colors.
+
+## License
+
+This project is built for personal use by Imaad and Ebrahim.
+
+---
+
+Built with ❤️ using Next.js, Framer Motion, and Tailwind CSS
+
